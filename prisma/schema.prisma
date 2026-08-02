@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Assessment {
+  id                        String   @id @default(cuid())
+  possibleWoundType         String
+  imageClassification       String   @default("wound_visible")
+  severity                  String
+  confidence                Int
+  confidenceExplanation     String
+  imageQuality              String
+  visibleObservationsJson   String
+  followUpQuestionsJson     String
+  redFlagsJson              String
+  recommendedAction         String
+  notDiagnosis              String
+  imageSha256               String
+  model                     String
+  promptVersion             String
+  createdAt                 DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([imageSha256])
+}
