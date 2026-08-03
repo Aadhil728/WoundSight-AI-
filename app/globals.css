@@ -1001,7 +1001,14 @@ body button,
 
 .hero h1,
 .category-value {
-  font-family: var(--heading-font) !important;
+  font-family:
+    poppins,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 600;
 }
 
 .result-heading {

@@ -1,7 +1,8 @@
--- CreateTable
+-- PostgreSQL baseline for the hosted WoundSight AI application.
 CREATE TABLE "Assessment" (
-    "id" TEXT NOT NULL PRIMARY KEY,
+    "id" TEXT NOT NULL,
     "possibleWoundType" TEXT NOT NULL,
+    "imageClassification" TEXT NOT NULL DEFAULT 'wound_visible',
     "severity" TEXT NOT NULL,
     "confidence" INTEGER NOT NULL,
     "confidenceExplanation" TEXT NOT NULL,
@@ -14,11 +15,10 @@ CREATE TABLE "Assessment" (
     "imageSha256" TEXT NOT NULL,
     "model" TEXT NOT NULL,
     "promptVersion" TEXT NOT NULL,
-    "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Assessment_pkey" PRIMARY KEY ("id")
 );
 
--- CreateIndex
 CREATE INDEX "Assessment_createdAt_idx" ON "Assessment"("createdAt");
-
--- CreateIndex
 CREATE INDEX "Assessment_imageSha256_idx" ON "Assessment"("imageSha256");
